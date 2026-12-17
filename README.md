@@ -2,7 +2,7 @@
 
 Code and aggregated results for the manuscript
 
-> **Beyond mIoU: Understanding and detecting confident object omissions in semantic segmentation**
+> **Confident object omissions in semantic segmentation: Analysis and detector-guided verification**
 > Khai-Thanh Le. Manuscript, 2026.
 
 Semantic segmenters sometimes erase a whole road user: almost none of its pixels receive the correct class, and they
@@ -28,9 +28,9 @@ figure of the paper.
 | Fig. 1 (example) | `analysis/fig_teaser.py` | - |
 | Table 1 (prevalence) | `analysis/table1_prevalence.py` | `results/table1_prevalence.json` |
 | Fig. 2 (omitted vs. confident share) | `analysis/fig_cobg_share.py` | `results/fig_cobg_share.csv` |
-| Table 2, Table B.2 (rank agreement of 19 segmenters, difference of rank correlations with images and segmenters resampled, repeatability, leave-one-family-out) | `analysis/e40_rank_extended.py` | `results/e40_rank_extended.json` |
-| Table B.1 and earlier rank analyses (13 and 15 configurations, `imagecorruptions` check) | `analysis/e13_rank.py`, `analysis/e28_e13_subset.py`, `analysis/e32_build_15models.py`, `analysis/e35_rank_stability.py`, `analysis/e24_imagecorruptions.py` | `results/e32_*.json`, `results/e28_*.json`, `results/e35_rank_stability.json`, `results/e24_imagecorruptions.json` |
-| Appendix B (confident share versus mIoU and omitted share; 19 configurations with `<new acdc dir> <confusion acdc dir>`) | `analysis/e39_rank_information.py` | `results/e39_rank_information_19.json`, `results/e39_rank_information.json` (15) |
+| Table 2, Supp. Table S3 (rank agreement of 19 segmenters, difference of rank correlations with images and segmenters resampled, repeatability, leave-one-family-out) | `analysis/e40_rank_extended.py` | `results/e40_rank_extended.json` |
+| Supp. Table S2 and earlier rank analyses (13 and 15 configurations, `imagecorruptions` check) | `analysis/e13_rank.py`, `analysis/e28_e13_subset.py`, `analysis/e32_build_15models.py`, `analysis/e35_rank_stability.py`, `analysis/e24_imagecorruptions.py` | `results/e32_*.json`, `results/e28_*.json`, `results/e35_rank_stability.json`, `results/e24_imagecorruptions.json` |
+| Supp. Section S2 (confident share versus mIoU and omitted share; 19 configurations with `<new acdc dir> <confusion acdc dir>`) | `analysis/e39_rank_information.py` | `results/e39_rank_information_19.json`, `results/e39_rank_information.json` (15) |
 | Sec. 4.3 (information in the segmenter) | `analysis/e10_e12.py` | - |
 | Sec. 4.4 (correlated failures, coverage by source) | `analysis/e16_correlated.py`, `analysis/e36_source_coverage.py` | `results/e16_correlated.json`, `results/e36_source_coverage.json` |
 | Fig. 3 (method) | drawn by hand from the assets of `analysis/fig3_assets.py` | - |
@@ -42,13 +42,13 @@ figure of the paper.
 | Uncertain regions of ACDC (Sec. 6.5) | `analysis/e22_invalid_sensitivity.py` | `results/e22_invalid_sensitivity.json` |
 | Connected components vs. instances (Sec. 6.1) | `analysis/e29_cc_merge.py` | `results/e29_cc_merge.json` |
 | Figs. 5-6 | `analysis/e9_figure_split.py` | - |
-| Cost (Sec. 6.6) | `notebook/pilot.py --mode cost` | - |
-| Appendix A (definition sensitivity, joint criterion, method comparison per variant) | `analysis/definition_sensitivity.py`, `analysis/e37_relabel.py` | `results/definition_sensitivity*.csv`, `results/e37_relabel.json` |
-| Table 4 MSP row; Appendix D (objects as connected components on ACDC and WildDash2) | `analysis/e37_relabel.py` | `results/e37_relabel.json` |
-| Appendix C (hit criterion) | `analysis/e27_matching.py`, `analysis/e38_review2.py` (all baselines) | `results/e27_matching.json`, `results/e38_review2.json` |
-| Sec. 6.2-6.4, Appendix A (logistic regression on the verifier's features, training seeds, low budgets, other targets, Faster R-CNN with simple scorers) | `analysis/e38_review2.py` | `results/e38_review2.json` |
+| Cost (Sec. 6.5) | `notebook/pilot.py --mode cost` | - |
+| Supp. Section S1 (definition sensitivity, joint criterion, method comparison per variant) | `analysis/definition_sensitivity.py`, `analysis/e37_relabel.py` | `results/definition_sensitivity*.csv`, `results/e37_relabel.json` |
+| Table 4 MSP row; Supp. Section S4 (objects as connected components on ACDC and WildDash2) | `analysis/e37_relabel.py` | `results/e37_relabel.json` |
+| Supp. Section S3 (hit criterion) | `analysis/e27_matching.py`, `analysis/e38_review2.py` (all baselines) | `results/e27_matching.json`, `results/e38_review2.json` |
+| Sec. 6.2-6.4, Supp. Section S1 (logistic regression on the verifier's features, training seeds, low budgets, other targets, Faster R-CNN with simple scorers) | `analysis/e38_review2.py` | `results/e38_review2.json` |
 | Table 5 unseen CNNs with simple scorers | `analysis/e38b_cnn_simple.py` | `results/e38b_cnn_simple.json` |
-| Table 4 row with logistic regression on the verifier's features; Appendix D (bootstrap over all images with thresholds re-estimated in every resample) | `analysis/e38_review2.py`, `analysis/e41_review3_ci.py` | `results/e38_review2.json`, `results/e41_review3_ci.json` |
+| Table 4 row with logistic regression on the verifier's features; Supp. Section S4 (bootstrap over all images with thresholds re-estimated in every resample) | `analysis/e38_review2.py`, `analysis/e41_review3_ci.py` | `results/e38_review2.json`, `results/e41_review3_ci.json` |
 | Graphical abstract | `analysis/graphical_abstract.py` | - |
 
 `notebook/pilot.py --mode relabel` re-runs only the segmenters on the stored detector boxes. It computes the joint
